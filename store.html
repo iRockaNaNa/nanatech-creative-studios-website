@@ -220,6 +220,12 @@
   #paypalCheckout{background:#111;color:#fff;padding:24px;margin:0 0 36px;border-top:5px solid #f5c400}
   #paypalCheckout h2{font-size:36px;font-weight:200;margin:0 0 8px}
   #paypalCheckout select,#paypalCheckout input{padding:10px;font:inherit}
+  .pp-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:18px 0 14px;max-width:760px}
+  .pp-cat{border:0;padding:22px;text-align:left;font:inherit;font-size:28px;font-weight:300;cursor:pointer;color:#000;min-height:110px}
+  .pp-cat span{display:block;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+  .pp-cat.yellow{background:#f5c400}.pp-cat.blue{background:#00a4ef}.pp-cat.purple{background:#7a00ff;color:#fff}.pp-cat.orange{background:#f7630c;color:#fff}.pp-cat.green{background:#44d62c}.pp-cat.magenta{background:#e3008c;color:#fff}
+  .pp-cat{opacity:.78}.pp-cat.on{opacity:1;outline:3px solid #fff;outline-offset:-3px}
+  #ppNote{color:#cfcfd6}
 </style>
 </head>
 <body>
@@ -254,7 +260,26 @@
     <div class="store-tile yellow"><b>Poor</b><p><span class="chroma">Xtremis</span> phone shipped</p><p class="price">$300</p></div>
     <div class="store-tile purple"><b>Cases</b><p>3D printed, colors, Chroma window</p><p>Coming soon</p></div>
   </div>
-  <section id="paypalCheckout"><h2>PayPal checkout & donations</h2><p>Support Nanatech / checkout securely with PayPal.</p><label>Type <select id="ppType"><option>Donation</option><option>Checkout</option></select></label> <label>Amount USD <input id="ppAmount" type="number" min="1" step="0.01" value="10" style="padding:10px"></label><div id="paypal-button-container" style="max-width:420px;margin-top:16px"></div><p id="ppStatus"></p></section>
+  <section id="paypalCheckout">
+<h2>PayPal checkout &amp; donations</h2>
+<p>Pick what you're paying for, then checkout securely with PayPal.</p>
+<div class="pp-cats" role="tablist" aria-label="Payment type">
+  <button type="button" class="pp-cat yellow on" data-cat="Donation" data-min="1" data-amt="10" data-note="Support Nanatech — any amount helps. Grazie!">Donate</button>
+  <button type="button" class="pp-cat orange" data-cat="Buy Me a Coffee" data-min="1" data-amt="5" data-note="Buy Nana a coffee — $5, or make it a double.">Buy Me a Coffee</button>
+  <button type="button" class="pp-cat blue" data-cat="3D Printing" data-min="20" data-amt="20" data-note="3D printing order — $20 minimum, free shipping over $150.">3D Printing</button>
+  <button type="button" class="pp-cat green" data-cat="Purchase" data-min="1" data-amt="25" data-note="Merch, cases, or anything else from the store — tell us what below.">Purchase</button>
+  <button type="button" class="pp-cat magenta" data-cat="Stream Tip" data-min="1" data-amt="5" data-note="Tip the stream — grazie for watching, family.">Stream Tip</button>
+  <button type="button" class="pp-cat purple" data-cat="Phone" data-min="0" data-amt="0" data-note="Xtremis phones are coming soon — no sales yet, beta first.">Phone<span>Coming soon</span></button>
+</div>
+<p id="ppNote">Support Nanatech — any amount helps. Grazie!</p>
+<div id="ppPay">
+<label>What is it for? (optional) <input id="ppFor" type="text" maxlength="60" placeholder="e.g. banana case" style="padding:10px"></label><br><br>
+<label>Amount USD <input id="ppAmount" type="number" min="1" step="0.01" value="10" style="padding:10px"></label>
+<div id="paypal-buttons" style="max-width:420px;margin-top:16px;display:grid;gap:12px;background:#111">
+<div id="pp-btn-paypal"></div><div id="pp-btn-paylater"></div><div id="pp-btn-card"></div></div>
+</div>
+<p id="ppStatus"></p>
+</section>
 </main>
 <footer>
   <div class="fl">
@@ -267,10 +292,34 @@
   </div>
 </footer>
 
-<script src="https://www.paypal.com/sdk/js?client-id=BAAhS9XQFWc3YEAXxq5b-LIt4NwJ38lW16AcYGzCNFdToXQ6Sa0j330vmY0WVIO3RfyKyXA4pHnYuvrpz4&currency=USD"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAAhS9XQFWc3YEAXxq5b-LIt4NwJ38lW16AcYGzCNFdToXQ6Sa0j330vmY0WVIO3RfyKyXA4pHnYuvrpz4&currency=USD&components=buttons,funding-eligibility"></script>
 <script>
   (function(){var c=document.getElementById("statusClock");function t(){c.textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}t();setInterval(t,30000);})();
 </script>
-<script>paypal.Buttons({createOrder:function(d,a){return a.order.create({purchase_units:[{description:document.getElementById('ppType').value+' - Nanatech Creative Studios',amount:{value:document.getElementById('ppAmount').value}}]})},onApprove:function(d,a){return a.order.capture().then(function(o){document.getElementById('ppStatus').textContent='Grazie! Payment complete.'})}}).render('#paypal-button-container');</script>
+<script>
+window.ppCategory='Donation';
+document.querySelectorAll('.pp-cat').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.pp-cat').forEach(function(b){b.classList.remove('on');});
+    btn.classList.add('on');
+    window.ppCategory=btn.dataset.cat;
+    document.getElementById('ppNote').textContent=btn.dataset.note;
+    var pay=document.getElementById('ppPay'), amt=document.getElementById('ppAmount');
+    if(btn.dataset.cat==='Phone'){pay.style.display='none';}
+    else{pay.style.display='';amt.min=btn.dataset.min;amt.value=btn.dataset.amt;}
+  });
+});
+</script>
+<script>
+(function(){
+  function opts(src){return {fundingSource:src,
+    style:{layout:'vertical',shape:'rect',borderRadius:0,tagline:false,height:55},
+    createOrder:function(d,a){return a.order.create({purchase_units:[{description:(window.ppCategory||'Donation')+(document.getElementById('ppFor').value?' - '+document.getElementById('ppFor').value:'')+' - Nanatech Creative Studios',amount:{value:document.getElementById('ppAmount').value}}]});},
+    onApprove:function(d,a){return a.order.capture().then(function(o){document.getElementById('ppStatus').textContent='Grazie! Payment complete.';});}};}
+  [[paypal.FUNDING.PAYPAL,'#pp-btn-paypal'],[paypal.FUNDING.PAYLATER,'#pp-btn-paylater'],[paypal.FUNDING.CARD,'#pp-btn-card']].forEach(function(pair){
+    var b=paypal.Buttons(opts(pair[0])); if(b.isEligible()){b.render(pair[1]);}
+  });
+})();
+</script>
 </body>
 </html>
