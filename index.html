@@ -387,7 +387,7 @@
           <button type="button" data-name="lime" data-c="#5c9a00" data-ink="#fff" style="background:#5c9a00" aria-label="Lime accent" aria-pressed="false"></button>
           <button type="button" data-name="magenta" data-c="#d80073" data-ink="#fff" style="background:#d80073" aria-label="Magenta accent" aria-pressed="false"></button>
           <button type="button" data-name="teal" data-c="#008a8a" data-ink="#fff" style="background:#008a8a" aria-label="Teal accent" aria-pressed="false"></button>
-        </div>
+        <button type="button" data-name="Razer green" data-c="#44d62c" data-ink="#000" style="background:#44d62c" aria-label="Razer green"></button><button type="button" data-name="pink" data-c="#ff004c" data-ink="#fff" style="background:#ff004c"></button><button type="button" data-name="purple" data-c="#7a00ff" data-ink="#fff" style="background:#7a00ff"></button><button type="button" data-name="orange" data-c="#ff8a00" data-ink="#000" style="background:#ff8a00"></button><input type="color" id="accentCustom" value="#f5c400" aria-label="Custom accent color" style="width:44px;height:44px;border:0;background:none"></div>
       </div>
     </div>
 
@@ -1014,5 +1014,5 @@
   window.addEventListener("load",sizeGrids);
 })();
 </script>
-<div id="accentPicker" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#111;border:2px solid #f5c400;padding:10px;color:#fff;font-family:system-ui"><div style="font-size:12px;margin-bottom:6px">accent</div><div style="display:flex;gap:6px;flex-wrap:wrap;max-width:190px"><button data-a="#f5c400" style="background:#f5c400;width:28px;height:28px;border:0"></button><button data-a="#44d62c" style="background:#44d62c;width:28px;height:28px;border:0"></button><button data-a="#00c2ff" style="background:#00c2ff;width:28px;height:28px;border:0"></button><button data-a="#ff004c" style="background:#ff004c;width:28px;height:28px;border:0"></button><button data-a="#7a00ff" style="background:#7a00ff;width:28px;height:28px;border:0"></button><button data-a="#ff8a00" style="background:#ff8a00;width:28px;height:28px;border:0"></button><input type="color" id="accentCustom" value="#f5c400" style="width:38px;height:28px;border:0;background:none"></div></div><script>(function(){function set(c){document.documentElement.style.setProperty('--accent',c);localStorage.setItem('nanatech-accent',c)}var saved=localStorage.getItem('nanatech-accent');if(saved)set(saved);document.querySelectorAll('#accentPicker button').forEach(function(b){b.onclick=function(){set(b.dataset.a)}});document.getElementById('accentCustom').oninput=function(e){set(e.target.value)}})();</script></body>
+<script>document.getElementById('accentCustom').addEventListener('input',function(e){document.documentElement.style.setProperty('--accent',e.target.value);var n=document.getElementById('accentName');if(n)n.textContent='custom '+e.target.value;localStorage.setItem('nanatech-accent',e.target.value)});</script></body>
 </html>
