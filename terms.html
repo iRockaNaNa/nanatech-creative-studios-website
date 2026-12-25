@@ -108,5 +108,5 @@
     <span>Nanatech Creative Studios LLC · Arizona, USA</span>
   </footer>
 </div>
-</body>
+<section id="paypalCheckout" style="background:#111;color:#fff;padding:24px;margin:24px"><h2>PayPal checkout & donations</h2><p>Support Nanatech / checkout securely with PayPal.</p><label>Amount USD <input id="ppAmount" type="number" min="1" step="0.01" value="10" style="padding:10px"></label><div id="paypal-button-container" style="max-width:420px;margin-top:16px"></div><p id="ppStatus"></p></section><script src="https://www.paypal.com/sdk/js?client-id=BAAhS9XQFWc3YEAXxq5b-LIt4NwJ38lW16AcYGzCNFdToXQ6Sa0j330vmY0WVIO3RfyKyXA4pHnYuvrpz4&currency=USD"></script><script>paypal.Buttons({createOrder:function(d,a){return a.order.create({purchase_units:[{amount:{value:document.getElementById('ppAmount').value}}]})},onApprove:function(d,a){return a.order.capture().then(function(o){document.getElementById('ppStatus').textContent='Grazie! Payment complete.'})}}).render('#paypal-button-container');</script></body>
 </html>
