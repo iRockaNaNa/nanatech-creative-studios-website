@@ -60,6 +60,8 @@
   .pivot button:hover{color:#c8c8c8}
   .pivot a.xtremis-tab{padding:4px 0;color:#44d62c;text-decoration:none;font-weight:300;font-size:clamp(27px,6.4vw,46px);letter-spacing:-.02em;line-height:1.08;transition:color .2s}
   .pivot a.xtremis-tab:hover{color:#7dff6a}
+  .pivot a.store-tab{padding:4px 0;text-decoration:none;font-weight:300;font-size:clamp(27px,6.4vw,46px);letter-spacing:-.02em;line-height:1.08;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#44d62c,#00c2ff,#7a00ff,#ff004c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chroma 4s linear infinite}
+  @keyframes chroma{to{background-position:200% 0}}
   .pivot button[aria-selected="true"]{color:#fff}
   .pivot button:focus-visible,.tile:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
@@ -248,7 +250,7 @@
   <nav class="pivot" role="tablist" aria-label="Site sections">
     <button role="tab" data-panel="start" aria-selected="true">start</button>
     <button role="tab" data-panel="apps" aria-selected="false">apps</button>
-    <a class="xtremis-tab" href="https://nanatechcreativestudios.com/xtremis.html">xtremis os</a>
+    <a class="store-tab" href="https://nanatechcreativestudios.com/xtremis.html">xtremis os</a>
     <a class="xtremis-tab" href="https://nanatechcreativestudios.com/store.html">store</a>
     <button role="tab" data-panel="studio" aria-selected="false">studio</button>
     <button role="tab" data-panel="news" aria-selected="false">news</button>
